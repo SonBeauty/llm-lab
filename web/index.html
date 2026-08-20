@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llm-lab</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🧪</text></svg>">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<aside id="sidebar">
+  <header class="brand">
+    <div class="brand-row">
+      <h1>llm-lab</h1>
+      <button id="theme-toggle" class="icon-btn" title="Đổi sáng/tối" aria-label="Đổi giao diện sáng tối">◐</button>
+    </div>
+    <p class="brand-sub">Học LLM &amp; RAG bằng bài tập</p>
+    <div class="progress">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-text"><span id="progress-count">0/13</span> bài hoàn thành</div>
+    </div>
+  </header>
+  <nav id="ex-list" aria-label="Danh sách bài tập"></nav>
+  <footer class="sidebar-foot">
+    <button id="btn-reset" class="link-btn">Xoá toàn bộ tiến độ</button>
+  </footer>
+</aside>
+
+<main id="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="ex-badge" id="ex-id">—</span>
+      <h2 id="ex-title">Đang tải…</h2>
+      <code class="ex-file" id="ex-file"></code>
+    </div>
+    <div class="topbar-right">
+      <span class="save-state" id="save-state"></span>
+      <button id="btn-panel" class="btn btn-ghost" title="Bài giảng &amp; gợi ý">Bài giảng</button>
+      <button id="btn-restore" class="btn btn-ghost" title="Đưa file về đề bài gốc">Khôi phục đề bài</button>
+      <button id="btn-save" class="btn btn-ghost" title="Ctrl+S">Lưu</button>
+      <button id="btn-run" class="btn btn-primary" title="Ctrl+Enter">▶ Chấm bài</button>
+    </div>
+  </div>
+
+  <section class="editor-wrap">
+    <div class="gutter" id="gutter" aria-hidden="true"></div>
+    <div class="code-layer">
+      <pre id="highlight" aria-hidden="true"><code></code></pre>
+      <textarea id="editor" spellcheck="false" autocomplete="off"
+                autocapitalize="off" autocorrect="off" wrap="off"
+                aria-label="Trình soạn thảo bài tập"></textarea>
+    </div>
+  </section>
+
+  <section class="results" id="results-panel">
+    <div class="results-head">
+      <h3>Kết quả chấm</h3>
+      <span id="results-summary" class="results-summary">Chưa chấm lần nào</span>
+    </div>
+    <ul id="results-list" class="results-list">
+      <li class="results-empty">Viết code rồi bấm <strong>▶ Chấm bài</strong> (hoặc Ctrl+Enter) để chạy test.</li>
+    </ul>
+  </section>
+</main>
+
+<aside id="panel">
+  <div class="tabs" role="tablist">
+    <button class="tab is-active" data-tab="lesson" role="tab">Bài giảng</button>
+    <button class="tab" data-tab="hints" role="tab">Gợi ý</button>
+    <button class="tab" data-tab="analysis" role="tab">Phân tích</button>
+    <button class="tab" data-tab="solution" role="tab">Lời giải</button>
+  </div>
+  <div class="tab-body" id="tab-lesson"></div>
+  <div class="tab-body is-hidden" id="tab-hints"></div>
+  <div class="tab-body is-hidden" id="tab-analysis"></div>
+  <div class="tab-body is-hidden" id="tab-solution"></div>
+</aside>
+
+<div id="toast" class="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
