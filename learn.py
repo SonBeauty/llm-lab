@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""llm-lab — tự học LLM & RAG, Thuật toán và JavaScript qua bài tập có test tự chấm.
+"""llm-lab — tự học Python, LLM & RAG, Thuật toán và JavaScript qua bài tập tự chấm.
 
 Cách dùng:
     py learn.py                  # bảng tiến độ
@@ -13,8 +13,8 @@ Cách dùng:
 Cờ --solutions: chấm trên lời giải mẫu trong solutions/ (kiểm tra hệ thống,
 không tính vào tiến độ).
 
-Ba track: ex* = LLM & RAG (Python) · al* = Thuật toán (Python) · js* = JavaScript
-(cần Node.js 18+ cho track js).
+Bốn track: p* = Python cơ bản · ex* = LLM & RAG (Python) · al* = Thuật toán
+(Python) · js* = JavaScript (cần Node.js 18+ cho track js).
 """
 
 import ast
@@ -44,10 +44,11 @@ GREEN, RED, YELLOW, GREY, CYAN, BOLD, END = (
 )
 
 # thứ tự hiển thị các track: (tiền tố thư mục module, khoá, tên hiển thị)
-TRACKS = [("m", "llm", "LLM & RAG"), ("a", "algo", "Thuật toán"), ("j", "js", "JavaScript")]
+TRACKS = [("p", "python", "Python cơ bản"), ("m", "llm", "LLM & RAG"),
+          ("a", "algo", "Thuật toán"), ("j", "js", "JavaScript")]
 TRACK_BY_PREFIX = {p: (i, key, name) for i, (p, key, name) in enumerate(TRACKS)}
 
-EX_FILE_RE = re.compile(r"^(ex|al|js)\d+_.+\.(py|mjs)$")
+EX_FILE_RE = re.compile(r"^(ex|al|js|p)\d+_.+\.(py|mjs)$")
 
 
 # ---------------------------------------------------------------- khám phá bài
@@ -127,7 +128,7 @@ def find_exercise(exercises, raw_id):
     raw_id = raw_id.lower()
     if raw_id.isdigit():                       # "5" -> ex05 (track LLM mặc định)
         raw_id = f"ex{int(raw_id):02d}"
-    m = re.match(r"^(ex|al|js)(\d+)$", raw_id)  # "al3" -> al03
+    m = re.match(r"^(ex|al|js|p)(\d+)$", raw_id)  # "al3" -> al03
     if m:
         raw_id = f"{m.group(1)}{int(m.group(2)):02d}"
     for ex in exercises:
@@ -274,7 +275,7 @@ def cmd_status(exercises):
     total = len(exercises)
     filled = round(30 * done / total) if total else 0
 
-    print(f"\n{BOLD}llm-lab — LLM & RAG · Thuật toán · JavaScript{END}")
+    print(f"\n{BOLD}llm-lab — Python · LLM & RAG · Thuật toán · JavaScript{END}")
     print(f"  [{'#' * filled}{'.' * (30 - filled)}] {done}/{total} bài hoàn thành\n")
 
     current_track, current_module = None, None

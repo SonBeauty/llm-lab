@@ -1,14 +1,15 @@
-# llm-lab — Học LLM & RAG, Thuật toán và JavaScript bằng bài tập tự chấm
+# llm-lab — Học Python, LLM & RAG, Thuật toán và JavaScript bằng bài tập tự chấm
 
 Hệ thống tự học theo kiểu **rustlings / freeCodeCamp**: mỗi khái niệm là một
 bài tập có chỗ trống `TODO`, bạn viết code, hệ thống **tự chấm bằng test**,
 theo dõi tiến độ, và mỗi bài có một **bài phân tích** riêng (cách tiếp cận,
 độ phức tạp, bẫy thường gặp, ứng dụng thật).
 
-Ba track, học song song hay lần lượt tuỳ bạn:
+Bốn track, học song song hay lần lượt tuỳ bạn:
 
 | Track | Bài | Ngôn ngữ | Nội dung |
 |---|---|---|---|
+| **Python cơ bản** | 6 bài | Python | Cú pháp nền cho người đã biết lập trình (đối chiếu thẳng với JavaScript): list, dict, tuple, lát cắt, comprehension, ngoại lệ, class |
 | **LLM & RAG** | 15 bài | Python | Từ tokenizer BPE đến RAG hoàn chỉnh, agent, eval, và RAG nâng cao (multi-query, ngân sách token) |
 | **Thuật toán** | 6 bài | Python | Mảng/chuỗi, cửa sổ trượt, đồ thị & topo sort, quy hoạch động |
 | **JavaScript** | 5 bài | JS (Node) | Hàm bậc cao, closure, clone sâu/EventEmitter, rồi tự xây lõi Redux và React Router |
@@ -16,6 +17,12 @@ Ba track, học song song hay lần lượt tuỳ bạn:
 **Không cần cài thư viện. Không cần API key. Không cần GPU.** Chỉ cần
 Python 3.10+ (và Node.js 18+ nếu học track JavaScript — có sẵn nếu bạn đã
 cài npm). Riêng `playground/` gọi Claude thật thì cần API key.
+
+> **Chưa biết Python?** Bắt đầu ở track **Python cơ bản** (p01–p06) — nó nằm
+> ngay đầu danh sách. Sáu bài, dạy đúng phần cú pháp mà ex01–ex15 cần, viết
+> theo lối đối chiếu "JS bạn đã biết → Python tương đương". Xong p06 là vào
+> thẳng ex01 được. Chưa biết lập trình bao giờ thì nên học một khoá nhập môn
+> riêng trước, vì track này giả định bạn đã hiểu biến, hàm và vòng lặp.
 
 ## Bắt đầu — chọn một trong hai cách
 
@@ -57,12 +64,24 @@ Vòng lặp học:
 
 Các lệnh khác: `check` (chấm tất cả), `reset` (xoá tiến độ),
 `check --solutions` (chấm bộ lời giải mẫu — để kiểm tra hệ thống).
-Chạy bài theo id ở cả 3 track: `py learn.py run al05`, `py learn.py run js07`…
+Chạy bài theo id ở cả 4 track: `py learn.py run p02`, `py learn.py run al05`,
+`py learn.py run js07`…
 
 Hai cách dùng chung một bộ bài, chung tiến độ (`progress.json`) và chung lõi
 chấm bài — chuyển qua lại lúc nào cũng được.
 
 ## Chương trình học
+
+### Track 0 — Python cơ bản (6 bài)
+
+Bỏ qua nếu bạn đã viết Python thành thạo.
+
+| Module | Bài | Bạn sẽ học |
+|--------|-----|------------|
+| **p01_cu_phap** — Python cho người biết JS | p01–p03 | f-string, if/elif; list, lát cắt, comprehension; dict & tuple, sắp xếp có `key=` |
+| **p02_python_thuc_chien** — Thực chiến | p04–p06 | enumerate/zip/set; `None`, ngoại lệ, `isinstance`; class, `self`, `__len__` |
+
+Mỗi bài chuẩn bị thẳng cho một bài phía sau: `cap_lien_ke` (p02) là bước đầu của BPE ở ex01, `top_k` (p03) là khuôn xếp hạng của ex05/ex08/ex10, `SoTay` (p06) là bộ khung của vector store ở ex09.
 
 ### Track 1 — LLM & RAG (Python, 15 bài)
 
